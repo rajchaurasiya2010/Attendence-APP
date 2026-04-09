@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\AttendenceAPI",
+    "\\AttendenceAPI\\AttendenceAPI",
+    "\\AttendenceAPI\\AttendenceAPI\\Controllers",
+    "\\AttendenceAPI\\SAP.BL"
+  ],
+  "SelectedNode": "\\AttendenceAPI\\AttendenceAPI\\AttendenceAPI.csproj",
+  "PreviewInSolutionExplorer": false
+}

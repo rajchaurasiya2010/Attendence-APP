@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AttendenceAPI", "AttendenceAPI\AttendenceAPI.csproj", "{C3DFFD8E-8CCC-452D-AEDA-EB31F755B17E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SAP.BL", "SAP.BL\SAP.BL.csproj", "{254D107F-14A5-4660-8F7E-73A898D66C0F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "INSTA.DAL", "INSTA.DAL\INSTA.DAL.csproj", "{8A2D3281-369B-402E-8818-3A344924B43C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C3DFFD8E-8CCC-452D-AEDA-EB31F755B17E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3DFFD8E-8CCC-452D-AEDA-EB31F755B17E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3DFFD8E-8CCC-452D-AEDA-EB31F755B17E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3DFFD8E-8CCC-452D-AEDA-EB31F755B17E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{254D107F-14A5-4660-8F7E-73A898D66C0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{254D107F-14A5-4660-8F7E-73A898D66C0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{254D107F-14A5-4660-8F7E-73A898D66C0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{254D107F-14A5-4660-8F7E-73A898D66C0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A2D3281-369B-402E-8818-3A344924B43C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A2D3281-369B-402E-8818-3A344924B43C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A2D3281-369B-402E-8818-3A344924B43C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A2D3281-369B-402E-8818-3A344924B43C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0DE43430-C983-4355-8DFE-BDE24AAE1A12}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,12 @@
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\bin\Release\net8.0\INSTA.DAL.deps.json
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\bin\Release\net8.0\INSTA.DAL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\bin\Release\net8.0\INSTA.DAL.pdb
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.csproj.AssemblyReference.cache
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.AssemblyInfoInputs.cache
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.AssemblyInfo.cs
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.csproj.CoreCompileInputs.cache
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\refint\INSTA.DAL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\INSTA.DAL.pdb
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\INSTA.DAL\obj\Release\net8.0\ref\INSTA.DAL.dll

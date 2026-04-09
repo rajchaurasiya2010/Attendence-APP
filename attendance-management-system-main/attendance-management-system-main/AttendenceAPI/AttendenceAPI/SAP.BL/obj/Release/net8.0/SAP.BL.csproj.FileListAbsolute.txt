@@ -1,0 +1,15 @@
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\bin\Release\net8.0\SAP.BL.deps.json
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\bin\Release\net8.0\SAP.BL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\bin\Release\net8.0\SAP.BL.pdb
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\bin\Release\net8.0\INSTA.DAL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\bin\Release\net8.0\INSTA.DAL.pdb
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.csproj.AssemblyReference.cache
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.GeneratedMSBuildEditorConfig.editorconfig
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.AssemblyInfoInputs.cache
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.AssemblyInfo.cs
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.csproj.CoreCompileInputs.cache
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.csproj.Up2Date
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\refint\SAP.BL.dll
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\SAP.BL.pdb
+D:\Radhe\attendance-management-system-main\attendance-management-system-main\AttendenceAPI\AttendenceAPI\SAP.BL\obj\Release\net8.0\ref\SAP.BL.dll
