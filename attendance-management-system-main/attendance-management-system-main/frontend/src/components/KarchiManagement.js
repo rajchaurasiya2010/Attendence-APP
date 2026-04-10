@@ -1,177 +1,298 @@
 import React, { useState, useEffect } from 'react';
 import { getEmployees, getKarchiData, saveKarchiData } from '../utils/api';
-import axios from 'axios';
 
 export default function KarchiManagement({ onClose }) {
+
   const [employees, setEmployees] = useState([]);
   const [selectedMonth, setSelectedMonth] = useState(new Date().toISOString().slice(0, 7));
   const [karchiData, setKarchiData] = useState({});
 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedDept, setSelectedDept] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 10;
+
   useEffect(() => {
     loadEmployees();
+  }, []);
+
+  useEffect(() => {
     loadKarchiData();
   }, [selectedMonth]);
 
- const API_BASE = "http://103.193.74.39:83/api";
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedDept]);
 
-/* ================= LOAD EMPLOYEES ================= */
-const loadEmployees = async () => {
-  try {
-    const { data } = await axios.get(`${API_BASE}/employees`);
-    setEmployees(data);
-  } catch (err) {
-    console.error("Load employees failed:", err);
-  }
-};
+  /* ================= LOAD EMPLOYEES ================= */
+  const loadEmployees = async () => {
+    try {
+      const { data } = await getEmployees();
 
-/* ================= LOAD KARCHI ================= */
-const loadKarchiData = async () => {
-  try {
-    const { data } = await getKarchiData(selectedMonth);
+      const mapped = data.map(e => ({
+        employee_id: e.employee_id || e.Employee_Id,
+        name: e.name || e.Name,
+        department: e.department || e.Department
+      }));
 
-    const karchiMap = {};
-    data.forEach(k => {
-      karchiMap[k.Employee_Id] = k.Amount;
-    });
+      setEmployees(mapped);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-    setKarchiData(karchiMap);
-  } catch (err) {
-    console.error("Failed to load karchi:", err);
-  }
-};
+  /* ================= LOAD KARCHI ================= */
+  const loadKarchiData = async () => {
+    try {
+      const { data } = await getKarchiData(selectedMonth);
 
-/* ================= SAVE KARCHI ================= */
-const handleKarchiChange = async (employeeId, amount) => {
-  const parsedAmount = parseFloat(amount);
-  if (isNaN(parsedAmount)) return;
+      const map = {};
+      data.forEach(k => {
+        map[k.Employee_Id] = k.Amount;
+      });
 
-  try {
-    await saveKarchiData({
-      employee_Id: String(employeeId),
-      month: selectedMonth,
-      amount: parsedAmount
-    });
+      setKarchiData(map);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
-    setKarchiData(prev => ({
-      ...prev,
-      [employeeId]: parsedAmount
-    }));
-  } catch (err) {
-    console.error("Karchi save failed:", err);
-  }
-};
+  /* ================= SAVE ================= */
+  const handleKarchiChange = async (employeeId, amount) => {
+    const parsed = parseFloat(amount);
+    if (isNaN(parsed)) return;
 
+    try {
+      await saveKarchiData({
+        employee_Id: String(employeeId),
+        month: selectedMonth,
+        amount: parsed
+      });
 
+      setKarchiData(prev => ({
+        ...prev,
+        [employeeId]: parsed
+      }));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  /* ================= FILTER ================= */
+  const filteredEmployees = employees.filter(emp => {
+    const matchSearch =
+      emp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      String(emp.employee_id).includes(searchTerm);
+
+    const matchDept =
+      selectedDept ? emp.department === selectedDept : true;
+
+    return matchSearch && matchDept;
+  });
+
+  /* ================= PAGINATION ================= */
+  const indexOfLast = currentPage * rowsPerPage;
+  const indexOfFirst = indexOfLast - rowsPerPage;
+  const currentEmployees = filteredEmployees.slice(indexOfFirst, indexOfLast);
+
+  const totalPages = Math.ceil(filteredEmployees.length / rowsPerPage);
+
+  /* ================= DEPARTMENTS ================= */
+  const departments = [...new Set(employees.map(e => e.department))];
+
+  /* ================= STYLES ================= */
   const styles = {
     overlay: {
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      background: 'rgba(0,0,0,0.5)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
+      position: "fixed",
+      inset: 0,
+      background: "rgba(0,0,0,0.5)",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
       zIndex: 1000
     },
+
     modal: {
-      background: 'white',
-      borderRadius: '12px',
-      padding: '20px',
-      maxWidth: '800px',
-      width: '90%',
-      maxHeight: '80vh',
-      overflow: 'auto'
+      background: "#fff",
+      padding: "20px",
+      borderRadius: "12px",
+      width: "90%",
+      maxWidth: "1000px",
+      boxShadow: "0 10px 25px rgba(0,0,0,0.2)"
     },
+
     header: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '20px'
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: "15px"
     },
+
     closeBtn: {
-      background: '#f44336',
-      color: 'white',
-      border: 'none',
-      borderRadius: '6px',
-      padding: '8px 16px',
-      cursor: 'pointer'
+      background: "#e53935",
+      color: "#fff",
+      border: "none",
+      padding: "6px 12px",
+      borderRadius: "6px",
+      cursor: "pointer"
     },
-    monthInput: {
-      padding: '10px',
-      border: '2px solid #ddd',
-      borderRadius: '8px',
-      fontSize: '16px',
-      marginBottom: '20px'
+
+    topBar: {
+      display: "flex",
+      gap: "10px",
+      marginBottom: "15px",
+      flexWrap: "wrap"
     },
-    table: {
-      width: '100%',
-      borderCollapse: 'collapse'
-    },
-    th: {
-      padding: '12px',
-      background: '#f5f5f5',
-      borderBottom: '2px solid #ddd',
-      textAlign: 'left'
-    },
-    td: {
-      padding: '12px',
-      borderBottom: '1px solid #eee'
-    },
+
     input: {
-      padding: '8px',
-      border: '2px solid #ddd',
-      borderRadius: '6px',
-      width: '100px',
-      fontSize: '14px'
+      padding: "8px",
+      border: "1px solid #ccc",
+      borderRadius: "6px"
+    },
+
+    resetBtn: {
+      background: "#eee",
+      border: "1px solid #ccc",
+      padding: "8px 12px",
+      borderRadius: "6px",
+      cursor: "pointer"
+    },
+
+    table: {
+      width: "100%",
+      borderCollapse: "collapse",
+      textAlign: "center"
+    },
+
+    th: {
+      background: "#f5f5f5",
+      padding: "10px",
+      borderBottom: "2px solid #ddd"
+    },
+
+    td: {
+      padding: "8px",
+      borderBottom: "1px solid #eee"
+    },
+
+    karchiInput: {
+      width: "100px",
+      padding: "6px",
+      border: "1px solid #ccc",
+      borderRadius: "5px"
+    },
+
+    pagination: {
+      marginTop: "15px",
+      display: "flex",
+      justifyContent: "center",
+      gap: "10px",
+      alignItems: "center"
     }
   };
 
   return (
     <div style={styles.overlay} onClick={onClose}>
       <div style={styles.modal} onClick={e => e.stopPropagation()}>
+
+        {/* HEADER */}
         <div style={styles.header}>
           <h2>Karchi Management</h2>
-          <button onClick={onClose} style={styles.closeBtn}>Close</button>
+          <button onClick={onClose} style={styles.closeBtn}>✖</button>
         </div>
 
-        <input
-          type="month"
-          value={selectedMonth}
-          onChange={e => setSelectedMonth(e.target.value)}
-          style={styles.monthInput}
-        />
+        {/* FILTERS */}
+        <div style={styles.topBar}>
 
+          <input
+            type="month"
+            value={selectedMonth}
+            onChange={e => setSelectedMonth(e.target.value)}
+            style={styles.input}
+          />
+
+          <input
+            placeholder="Search Name / ID"
+            value={searchTerm}
+            onChange={e => setSearchTerm(e.target.value)}
+            style={styles.input}
+          />
+
+          <select
+            value={selectedDept}
+            onChange={e => setSelectedDept(e.target.value)}
+            style={styles.input}
+          >
+            <option value="">All Dept</option>
+            {departments.map((d, i) => (
+              <option key={i}>{d}</option>
+            ))}
+          </select>
+
+          <button
+            style={styles.resetBtn}
+            onClick={() => {
+              setSearchTerm("");
+              setSelectedDept("");
+            }}
+          >
+            Reset
+          </button>
+
+        </div>
+
+        {/* TABLE */}
         <table style={styles.table}>
           <thead>
             <tr>
-              <th style={styles.th}>Employee ID</th>
+              <th style={styles.th}>ID</th>
               <th style={styles.th}>Name</th>
               <th style={styles.th}>Department</th>
-              <th style={styles.th}>Karchi Amount</th>
+              <th style={styles.th}>Karchi</th>
             </tr>
           </thead>
+
           <tbody>
-  {employees.map(emp => (
-    <tr key={emp.Employee_Id}>
-      <td>{emp.Employee_Id}</td>
-      <td>{emp.Name}</td>
-      <td>{emp.Department}</td>
-      <td>
-        <input
-  type="number"
-  defaultValue={karchiData[emp.Employee_Id] || ''}
-  onBlur={e => handleKarchiChange(emp.Employee_Id, e.target.value)}
-/>
-
-      </td>
-    </tr>
-  ))}
-</tbody>
-
-
+            {currentEmployees.map(emp => (
+              <tr key={emp.employee_id}>
+                <td style={styles.td}>{emp.employee_id}</td>
+                <td style={styles.td}>{emp.name}</td>
+                <td style={styles.td}>{emp.department}</td>
+                <td style={styles.td}>
+                  <input
+                    type="number"
+                    value={karchiData[emp.employee_id] || ""}
+                    onChange={e =>
+                      handleKarchiChange(emp.employee_id, e.target.value)
+                    }
+                    style={styles.karchiInput}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
         </table>
+
+        {/* PAGINATION */}
+        <div style={styles.pagination}>
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(p => p - 1)}
+          >
+            Prev
+          </button>
+
+          <span>Page {currentPage} of {totalPages}</span>
+
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(p => p + 1)}
+          >
+            Next
+          </button>
+        </div>
+
       </div>
     </div>
   );

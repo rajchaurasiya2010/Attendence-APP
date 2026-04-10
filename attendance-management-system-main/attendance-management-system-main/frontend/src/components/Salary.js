@@ -606,21 +606,22 @@ const totals = filtered.reduce((acc, emp) => {
                          {(emp.grossSalary - (Number(emp.loanAmount) || 0)).toFixed(2)}
                     </td>
                     <td style={styles.td}>
-  <button
-    style={{
-      background: "#e53935",
-      color: "white",
-      border: "none",
-      padding: "6px 10px",
-      borderRadius: "5px",
-      cursor: "pointer"
-    }}
-    onClick={() => handleDelete(emp.id, emp.employee_id)}
-  >
-    Delete
-  </button>
+  {emp.id > 0 && (   // ✅ condition
+    <button
+      style={{
+        background: "#e53935",
+        color: "white",
+        border: "none",
+        padding: "6px 10px",
+        borderRadius: "5px",
+        cursor: "pointer"
+      }}
+      onClick={() => handleDelete(emp.id, emp.employee_id)}
+    >
+      Delete
+    </button>
+  )}
 </td>
-                   
               </tr>
             ))}
           </tbody>

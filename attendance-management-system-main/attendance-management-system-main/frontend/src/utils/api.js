@@ -79,7 +79,7 @@ export const getProcessSalary = (month, year, empId = 0) =>
   });
 
   export const deleteSalaryProcess = (id) => {
-  return axios.delete(`/api/salary/delete/${id}`);
+  return API.delete(`/Salary/delete/${id}`);
 };
 
   // ================= Employee Loan =================//
